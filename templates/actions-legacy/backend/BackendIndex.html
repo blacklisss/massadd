@@ -1,0 +1,162 @@
+<div class="block double-padded woods-plugin">
+  <div class="woods-header">
+    <h1>
+      <a href="?action=products" class="back">&larr; [`Back`]</a>
+      <i class="icon16 box"></i>[`MassAdd`]
+    </h1>
+  </div>
+
+
+  <div id="s-product-profile-tabs" class="block massadd-wrapper">
+    <ul class="tabs">
+      <li class="s-menu-item selected" data-tab="products">
+        <a class="s-menu-item-link" data-tab="products" href="#/products/">Привязка товаров</a>
+      </li>
+    </ul>
+    <div class="tab-content s-stocks-tab-content">
+      <div class="block not-padded s-tab-block products__tab__content open" data-tab="products">
+        <form id="massadd-form" method="post" class="flex">
+
+          <div class="col-xs-6">
+            <div class="row">
+              <select name="type" class="types-select" required>
+                <option value="0" disabled selected>Выбрать тип</option>
+                  {foreach $types as $t}
+                    <option value="{$t.id}">{$t.name}</option>
+                  {/foreach}
+              </select>
+            </div>
+
+            <div class="row">
+              <select name="feature" class="feature-select" required>
+                <option value="" disabled selected>Выбрать характеристику</option>
+                  {foreach $features as $f}
+                    <option value="{$f.id}">{$f.name}</option>
+                  {/foreach}
+              </select>
+            </div>
+
+            <div class="row">
+              <div id="massadd-form-wrapper">
+                <select name="feature_value" class="types-select" required>
+                  <option value="" disabled selected>Выбрать значение характеристики</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row">
+              <select name="prod_type_id" class="types-select" required>
+                <option value="1">Матрасы</option>
+                <option value="-1">Модули</option>
+                <option value="2">Доп.модули</option>
+              </select>
+            </div>
+
+            <div class="row">
+              <select name="feature_dop" class="feature-select-dop">
+                <option value="" disabled selected>Выбрать дополнительной характеристику</option>
+                  {foreach $features as $f}
+                    <option value="{$f.id}">{$f.name}</option>
+                  {/foreach}
+              </select>
+            </div>
+
+            <div class="row">
+              <div id="massadd-form-wrapper-dop">
+                <select name="feature_value_dop" class="types-select-dop">
+                  <option value="" disabled selected>Выбрать значение доп. характеристики</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row">
+              <input type="text" name="product_id" value="" placeholder="Введите ID товара, который нужно привязать">
+            </div>
+
+            <div class="row">
+              <input type="submit" value="Привязать">
+              <input type="hidden" name="_csrf" value="{$csrf}">
+            </div>
+
+
+            <div id="err-output"></div>
+          </div>
+          <div class="col-xs-6">
+            <h2>Исключить товары произвводителя</h2>
+            <div style="margin-bottom: 10px;">
+              <a href="#" id="check_all_brands">Выбрать все</a>
+            </div>
+              {foreach $brands as $b}
+                <label><input type="checkbox" value="{$b.id}" name="brand_ids[]" class="brand-checkbox"> {$b.value}
+                </label>
+                <br>
+              {/foreach}
+          </div>
+        </form>
+
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script type="text/javascript">
+    let csrf = '{$csrf}';
+    $(function () {
+
+        setTimeout(function () {
+            // profile tabs
+            (function (container) {
+                var loadTo = function (block, url, after) {
+                    if (!block.data('loaded')) {
+                        block.load(url, after).data('loaded', 1);
+                    }
+                    return block;
+                };
+                var getLastTab = function () {
+                    return $.storage.get('shop/massadd/tab');
+                };
+                var setLastTab = function (tab) {
+                    $.storage.set('shop/massadd/tab', tab);
+                };
+
+                container.on('click', '.tabs a', function () {
+                    $(this).closest('.tabs').find('.selected').removeClass('selected')
+                    let el = $(this).closest('li').addClass('selected');
+                    $('.tab-content', container).find('.s-tab-block').hide()
+                        .end().find('.s-tab-block[data-tab="' + el.data('tab') + '"]').show().trigger('open');
+                    setLastTab(el.data('tab'));
+                    return false;
+                });
+
+
+            })($('#s-product-profile-tabs'));
+
+            const checkAllBrands = document.getElementById("check_all_brands");
+            const brandsCheckBox = document.querySelectorAll(".brand-checkbox");
+
+            checkAllBrands.addEventListener("click", (e) => {
+                e.stopPropagation();
+                e.preventDefault();
+                let that = e.target;
+                console.log()
+                if(that.textContent == "Выбрать все") {
+                    brandsCheckBox.forEach((item) => {
+                        item.checked = true;
+                    });
+                    that.textContent = "Снять выделение";
+                } else {
+                    brandsCheckBox.forEach((item) => {
+                        item.checked = false;
+                    });
+                    that.textContent = "Выбрать все";
+                }
+
+                return false;
+            });
+        }, 200);
+
+    });
+
+</script>

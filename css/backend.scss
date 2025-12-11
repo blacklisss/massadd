@@ -1,0 +1,27 @@
+.products {
+  &__tab {
+    &__content {
+      .row {
+        margin-bottom: 20px;
+        flex-basis: 100%;
+      }
+
+      #massadd-form {
+        input[type="text"], select {
+          width: 100%;
+          max-width: 600px;
+          padding: 10px 5px;
+        }
+      }
+    }
+  }
+}
+
+.col-xs-6 {
+  flex-basis: 50%;
+}
+
+.flex {
+  display: flex;
+  flex-wrap: wrap;
+}
